@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Portal — Licenciada CPE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+        </svg>
+      </div>
+      <span class="font-semibold text-gray-800">Portal Licenciadas CPE</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="nome-usuario" class="text-sm text-gray-600"></span>
+      <button onclick="sair()" class="text-sm text-red-600 hover:text-red-700 font-medium transition">Sair</button>
+    </div>
+  </nav>
+
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 min-h-screen bg-white border-r border-gray-200 p-4">
+      <nav class="space-y-1">
+        <a href="/portal" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Dashboard
+        </a>
+        <a href="/portal/comissoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Minhas Comissões
+        </a>
+        <a href="/portal/oportunidades" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Minhas Oportunidades
+        </a>
+        <a href="/portal/condicoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          Minhas Condições
+        </a>
+        <a href="/portal/regras" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Regras e Orientações
+        </a>
+        <a href="/portal/solicitacoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+          Solicitar Cadastro
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 p-8">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-800" id="titulo-boas-vindas">Bem-vinda!</h2>
+        <p class="text-gray-500 mt-1" id="subtitulo">Carregando dados…</p>
+      </div>
+
+      <!-- Cards de resumo da Fase 2 e 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-xl border border-gray-200 p-5">
+          <p class="text-xs text-gray-400 mb-1">Comissões previstas — mês atual</p>
+          <p id="comissoes-previstas" class="text-xl font-bold text-gray-800">—</p>
+          <a href="/portal/comissoes" class="text-xs text-emerald-600 hover:underline mt-1 inline-block">Ver comissões →</a>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-5">
+          <p class="text-xs text-gray-400 mb-1">Comissões pagas — mês atual</p>
+          <p id="comissoes-pagas" class="text-xl font-bold text-emerald-600">—</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-5">
+          <p class="text-xs text-gray-400 mb-1">Oportunidades abertas</p>
+          <p id="oportunidades-abertas" class="text-xl font-bold text-blue-600">—</p>
+          <a href="/portal/oportunidades" class="text-xs text-emerald-600 hover:underline mt-1 inline-block">Ver oportunidades →</a>
+        </div>
+        <div id="card-solicitacoes" class="bg-white rounded-xl border border-gray-200 p-5">
+          <p class="text-xs text-gray-400 mb-1">Solicitações em andamento</p>
+          <p id="solicitacoes-pendentes" class="text-xl font-bold text-purple-600">—</p>
+          <a href="/portal/solicitacoes" class="text-xs text-emerald-600 hover:underline mt-1 inline-block">Ver solicitações →</a>
+        </div>
+      </div>
+
+      <!-- Card de dados da empresa -->
+      <div class="bg-white rounded-xl border border-gray-200 p-6 mb-6 max-w-xl">
+        <h3 class="font-semibold text-gray-700 mb-4">Dados da empresa</h3>
+        <div id="dados-licenciada" class="divide-y divide-gray-50 text-sm text-gray-600">
+          <p class="text-gray-400 py-2">Carregando…</p>
+        </div>
+      </div>
+
+      <!-- Card de dados do usuário (acesso) -->
+      <div class="bg-white rounded-xl border border-gray-200 p-6 mb-6 max-w-xl">
+        <h3 class="font-semibold text-gray-700 mb-4">Dados de acesso</h3>
+        <div id="dados-usuario" class="divide-y divide-gray-50 text-sm text-gray-600">
+          <p class="text-gray-400 py-2">Carregando…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    const usuario = verificarAuth('licenciada');
+    document.getElementById('nome-usuario').textContent = usuario.nome;
+    document.getElementById('titulo-boas-vindas').textContent = `Olá, ${usuario.nome.split(' ')[0]}!`;
+
+    function linha(label, valor) {
+      return `
+        <div class="flex justify-between py-2.5">
+          <span class="text-gray-400">${label}</span>
+          <span class="font-medium text-gray-800 text-right max-w-xs">${valor || '—'}</span>
+        </div>`;
+    }
+
+    function fmtBrl(valor) {
+      return `R$ ${Number(valor).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+    }
+
+    async function carregarDados() {
+      const containerEmpresa = document.getElementById('dados-licenciada');
+      const containerUsuario = document.getElementById('dados-usuario');
+
+      if (!usuario.licenciada_id) {
+        document.getElementById('subtitulo').textContent = 'Conta não vinculada a uma licenciada.';
+        containerEmpresa.innerHTML =
+          '<p class="text-yellow-600 py-2">Esta conta ainda não está vinculada a uma licenciada. Entre em contato com a CPE.</p>';
+        containerUsuario.innerHTML = linha('E-mail', usuario.email) + linha('Perfil', 'Licenciada');
+        return;
+      }
+
+      try {
+        const [lic, me, resumo] = await Promise.all([
+          api.get('/api/v1/portal/minha-licenciada'),
+          api.get('/api/v1/auth/me'),
+          api.get('/api/v1/portal/resumo').catch(() => null),
+        ]);
+
+        document.getElementById('subtitulo').textContent = 'Seja bem-vinda ao seu portal.';
+
+        // Cards de resumo
+        if (resumo) {
+          document.getElementById('comissoes-previstas').textContent = fmtBrl(resumo.comissoes_previstas_mes);
+          document.getElementById('comissoes-pagas').textContent = fmtBrl(resumo.comissoes_pagas_mes);
+          document.getElementById('oportunidades-abertas').textContent = resumo.oportunidades_abertas;
+          document.getElementById('solicitacoes-pendentes').textContent = resumo.solicitacoes_pendentes ?? 0;
+          if (resumo.solicitacoes_pendentes > 0) {
+            document.getElementById('card-solicitacoes').classList.replace('border-gray-200', 'border-purple-200');
+          }
+        }
+
+        containerEmpresa.innerHTML =
+          linha('Empresa', lic.nome) +
+          linha('CNPJ', lic.cnpj) +
+          linha('Responsável', lic.responsavel) +
+          linha('E-mail', lic.email) +
+          linha('Telefone', lic.telefone) +
+          linha('Cidade/UF', `${lic.cidade}/${lic.estado}`) +
+          linha('Status', lic.ativa
+            ? '<span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full">Ativa</span>'
+            : '<span class="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded-full">Inativa</span>');
+
+        containerUsuario.innerHTML =
+          linha('Nome', me.nome) +
+          linha('E-mail de acesso', me.email) +
+          linha('Perfil', 'Licenciada');
+
+      } catch (err) {
+        containerEmpresa.innerHTML =
+          `<p class="text-red-500 py-2">Erro ao carregar dados: ${err.message}</p>`;
+      }
+    }
+
+    carregarDados();
+
+    function sair() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/';
+    }
+  </script>
+</body>
+</html>

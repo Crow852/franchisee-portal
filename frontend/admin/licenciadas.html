@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Licenciadas — Painel Admin CPE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+        </svg>
+      </div>
+      <span class="font-semibold text-gray-800">Portal Licenciadas CPE</span>
+      <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Admin</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="nome-usuario" class="text-sm text-gray-600"></span>
+      <button onclick="sair()" class="text-sm text-red-600 hover:text-red-700 font-medium transition">Sair</button>
+    </div>
+  </nav>
+
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 min-h-screen bg-white border-r border-gray-200 p-4">
+      <nav class="space-y-1">
+        <a href="/admin" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Dashboard
+        </a>
+        <a href="/admin/licenciadas" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Licenciadas
+        </a>
+        <a href="/admin/comissoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Comissões
+        </a>
+        <a href="/admin/oportunidades" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Oportunidades
+        </a>
+        <a href="/admin/condicoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          Condições Comerciais
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Licenciadas</h2>
+        <button onclick="abrirModalNova()"
+          class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+          + Nova licenciada
+        </button>
+      </div>
+
+      <!-- Tabela -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="p-4 border-b border-gray-100 flex items-center gap-3">
+          <input id="busca" type="text" placeholder="Buscar por nome ou cidade…"
+            class="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            oninput="filtrar()" />
+        </div>
+        <div id="tabela-container" class="overflow-x-auto">
+          <p class="p-6 text-gray-400 text-sm">Carregando…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de criação/edição -->
+  <div id="modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg">
+      <div class="flex items-center justify-between p-6 border-b border-gray-100">
+        <h3 id="modal-titulo" class="text-lg font-semibold text-gray-800">Nova licenciada</h3>
+        <button onclick="fecharModal()" class="text-gray-400 hover:text-gray-600">&times;</button>
+      </div>
+      <form id="form-licenciada" class="p-6 space-y-4">
+        <input type="hidden" id="campo-id" />
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Nome da empresa *</label>
+            <input id="campo-nome" type="text" required placeholder="Razão social"
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">CNPJ *</label>
+            <input id="campo-cnpj" type="text" required placeholder="00.000.000/0000-00"
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Telefone</label>
+            <input id="campo-telefone" type="text" placeholder="(11) 99999-9999"
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">E-mail *</label>
+            <input id="campo-email" type="email" required placeholder="contato@empresa.com.br"
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Cidade *</label>
+            <input id="campo-cidade" type="text" required placeholder="São Paulo"
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">UF *</label>
+            <select id="campo-estado" required
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">Selecione</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option selected>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Responsável *</label>
+            <input id="campo-responsavel" type="text" required placeholder="Nome do responsável"
+              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div id="msg-modal" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg px-3 py-2"></div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="fecharModal()"
+            class="flex-1 px-4 py-2 text-sm border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition">
+            Cancelar
+          </button>
+          <button type="submit" id="btn-salvar"
+            class="flex-1 px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">
+            Salvar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    const usuario = verificarAuth('admin');
+    document.getElementById('nome-usuario').textContent = usuario.nome;
+
+    let todasLicenciadas = [];
+
+    async function carregarLicenciadas() {
+      try {
+        todasLicenciadas = await api.get('/api/v1/licenciadas/?limit=200');
+        renderizarTabela(todasLicenciadas);
+      } catch (err) {
+        document.getElementById('tabela-container').innerHTML =
+          `<p class="p-6 text-red-500 text-sm">Erro ao carregar: ${err.message}</p>`;
+      }
+    }
+
+    function renderizarTabela(lista) {
+      const container = document.getElementById('tabela-container');
+      if (lista.length === 0) {
+        container.innerHTML = '<p class="p-6 text-gray-400 text-sm">Nenhuma licenciada encontrada.</p>';
+        return;
+      }
+      container.innerHTML = `
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 text-xs text-gray-500 uppercase tracking-wide">
+            <tr>
+              <th class="px-4 py-3 text-left font-medium">Nome</th>
+              <th class="px-4 py-3 text-left font-medium">CNPJ</th>
+              <th class="px-4 py-3 text-left font-medium">Cidade/UF</th>
+              <th class="px-4 py-3 text-left font-medium">Responsável</th>
+              <th class="px-4 py-3 text-left font-medium">Status</th>
+              <th class="px-4 py-3 text-left font-medium">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            ${lista.map(l => `
+              <tr class="hover:bg-gray-50 transition">
+                <td class="px-4 py-3 font-medium text-gray-800">${l.nome}</td>
+                <td class="px-4 py-3 text-gray-500 font-mono">${l.cnpj}</td>
+                <td class="px-4 py-3 text-gray-500">${l.cidade}/${l.estado}</td>
+                <td class="px-4 py-3 text-gray-500">${l.responsavel}</td>
+                <td class="px-4 py-3">
+                  ${l.ativa
+                    ? '<span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full">Ativa</span>'
+                    : '<span class="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded-full">Inativa</span>'
+                  }
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex gap-2">
+                    <button onclick="abrirModalEditar(${l.id})"
+                      class="text-xs text-blue-600 hover:underline">Editar</button>
+                    ${l.ativa ? `<button onclick="desativar(${l.id})"
+                      class="text-xs text-red-500 hover:underline">Desativar</button>` : ''}
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function filtrar() {
+      const termo = document.getElementById('busca').value.toLowerCase();
+      const filtradas = todasLicenciadas.filter(l =>
+        l.nome.toLowerCase().includes(termo) || l.cidade.toLowerCase().includes(termo)
+      );
+      renderizarTabela(filtradas);
+    }
+
+    function abrirModalNova() {
+      document.getElementById('modal-titulo').textContent = 'Nova licenciada';
+      document.getElementById('form-licenciada').reset();
+      document.getElementById('campo-id').value = '';
+      document.getElementById('msg-modal').classList.add('hidden');
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function abrirModalEditar(id) {
+      const l = todasLicenciadas.find(x => x.id === id);
+      if (!l) return;
+      document.getElementById('modal-titulo').textContent = 'Editar licenciada';
+      document.getElementById('campo-id').value = l.id;
+      document.getElementById('campo-nome').value = l.nome;
+      document.getElementById('campo-cnpj').value = l.cnpj;
+      document.getElementById('campo-email').value = l.email;
+      document.getElementById('campo-telefone').value = l.telefone || '';
+      document.getElementById('campo-cidade').value = l.cidade;
+      document.getElementById('campo-estado').value = l.estado;
+      document.getElementById('campo-responsavel').value = l.responsavel;
+      document.getElementById('msg-modal').classList.add('hidden');
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function fecharModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    document.getElementById('form-licenciada').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-salvar');
+      const msgModal = document.getElementById('msg-modal');
+      btn.disabled = true;
+      btn.textContent = 'Salvando…';
+      msgModal.classList.add('hidden');
+
+      const id = document.getElementById('campo-id').value;
+      const dados = {
+        nome:        document.getElementById('campo-nome').value.trim(),
+        cnpj:        document.getElementById('campo-cnpj').value.trim(),
+        email:       document.getElementById('campo-email').value.trim(),
+        telefone:    document.getElementById('campo-telefone').value.trim() || null,
+        cidade:      document.getElementById('campo-cidade').value.trim(),
+        estado:      document.getElementById('campo-estado').value,
+        responsavel: document.getElementById('campo-responsavel').value.trim(),
+      };
+
+      try {
+        if (id) {
+          await api.put(`/api/v1/licenciadas/${id}`, dados);
+        } else {
+          await api.post('/api/v1/licenciadas/', dados);
+        }
+        fecharModal();
+        await carregarLicenciadas();
+      } catch (err) {
+        msgModal.textContent = err.message || 'Erro ao salvar.';
+        msgModal.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar';
+      }
+    });
+
+    async function desativar(id) {
+      if (!confirm('Desativar esta licenciada?')) return;
+      try {
+        await api.delete(`/api/v1/licenciadas/${id}`);
+        await carregarLicenciadas();
+      } catch (err) {
+        alert('Erro ao desativar: ' + err.message);
+      }
+    }
+
+    function sair() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/';
+    }
+
+    carregarLicenciadas();
+  </script>
+</body>
+</html>

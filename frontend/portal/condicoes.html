@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas Condições — Portal Licenciadas CPE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+        </svg>
+      </div>
+      <span class="font-semibold text-gray-800">Portal Licenciadas CPE</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="nome-usuario" class="text-sm text-gray-600"></span>
+      <button onclick="sair()" class="text-sm text-red-600 hover:text-red-700 font-medium transition">Sair</button>
+    </div>
+  </nav>
+
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 min-h-screen bg-white border-r border-gray-200 p-4">
+      <nav class="space-y-1">
+        <a href="/portal" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          Dashboard
+        </a>
+        <a href="/portal/comissoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Minhas Comissões
+        </a>
+        <a href="/portal/oportunidades" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Minhas Oportunidades
+        </a>
+        <a href="/portal/condicoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          Minhas Condições
+        </a>
+        <a href="/portal/regras" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Regras e Orientações
+        </a>
+        <a href="/portal/solicitacoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+          Solicitar Cadastro
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 p-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Minhas Condições Comerciais</h2>
+      <p class="text-gray-500 text-sm mb-6">Visualize as condições comerciais vigentes da sua parceria com a CPE.</p>
+
+      <!-- Filtro de vigência -->
+      <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+        <div class="flex items-center gap-4">
+          <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
+            <input type="checkbox" id="filtro-vigentes" onchange="aplicarFiltros()" class="rounded text-emerald-600" />
+            Mostrar apenas condições vigentes
+          </label>
+        </div>
+      </div>
+
+      <!-- Lista de condições -->
+      <div id="lista-container">
+        <p class="text-gray-400 text-sm">Carregando…</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    const usuario = verificarAuth('licenciada');
+    document.getElementById('nome-usuario').textContent = usuario.nome;
+
+    const CORES_STATUS = {
+      ativa: 'bg-emerald-100 text-emerald-700',
+      expirada: 'bg-gray-100 text-gray-500',
+      suspensa: 'bg-orange-100 text-orange-700',
+    };
+
+    async function aplicarFiltros() {
+      const vigentes = document.getElementById('filtro-vigentes').checked;
+      let url = '/api/v1/condicoes-comerciais/?limit=100';
+      if (vigentes) url += '&apenas_vigentes=true';
+
+      const container = document.getElementById('lista-container');
+      container.innerHTML = '<p class="text-gray-400 text-sm">Carregando…</p>';
+
+      try {
+        const dados = await api.get(url);
+        renderLista(dados);
+      } catch (err) {
+        container.innerHTML = `<p class="text-red-500 text-sm">Erro: ${err.message}</p>`;
+      }
+    }
+
+    function renderLista(dados) {
+      const container = document.getElementById('lista-container');
+
+      if (!dados.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-xl border border-gray-200 p-8 text-center text-gray-400">
+            <svg class="w-12 h-12 mx-auto mb-3 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <p class="text-sm">Nenhuma condição comercial cadastrada.</p>
+          </div>`;
+        return;
+      }
+
+      const formatData = (iso) => iso ? new Date(iso).toLocaleDateString('pt-BR') : 'Indeterminado';
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          ${dados.map(c => `
+            <div class="bg-white rounded-xl border ${c.vigente ? 'border-emerald-200' : 'border-gray-200'} p-6">
+              <div class="flex items-start justify-between mb-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-semibold text-gray-800">${c.tipo_condicao}</h3>
+                    ${c.vigente ? '<span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">Vigente</span>' : ''}
+                  </div>
+                  <p class="text-sm text-gray-500 mt-1">${c.descricao}</p>
+                </div>
+                <span class="text-xs px-2 py-0.5 rounded-full font-medium ${CORES_STATUS[c.status] || ''}">
+                  ${c.status.charAt(0).toUpperCase() + c.status.slice(1)}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                ${c.percentual != null ? `
+                  <div>
+                    <p class="text-xs text-gray-400">Percentual</p>
+                    <p class="font-medium text-gray-800">${c.percentual}%</p>
+                  </div>` : ''}
+                ${c.desconto_permitido != null ? `
+                  <div>
+                    <p class="text-xs text-gray-400">Desconto permitido</p>
+                    <p class="font-medium text-gray-800">${c.desconto_permitido}%</p>
+                  </div>` : ''}
+                <div>
+                  <p class="text-xs text-gray-400">Vigência início</p>
+                  <p class="font-medium text-gray-800">${formatData(c.data_inicio)}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400">Vigência fim</p>
+                  <p class="font-medium text-gray-800">${formatData(c.data_fim)}</p>
+                </div>
+              </div>
+
+              ${c.regra_aplicavel ? `
+                <div class="mt-3 pt-3 border-t border-gray-50">
+                  <p class="text-xs text-gray-400 mb-1">Regra aplicável</p>
+                  <p class="text-sm text-gray-600">${c.regra_aplicavel}</p>
+                </div>` : ''}
+
+              ${c.observacoes ? `
+                <div class="mt-3 pt-3 border-t border-gray-50">
+                  <p class="text-xs text-gray-400 mb-1">Observações</p>
+                  <p class="text-sm text-gray-600">${c.observacoes}</p>
+                </div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function sair() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/';
+    }
+
+    aplicarFiltros();
+  </script>
+</body>
+</html>

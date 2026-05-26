@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Portal Licenciadas CPE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+        </svg>
+      </div>
+      <span class="font-semibold text-gray-800">Portal Licenciadas CPE</span>
+      <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Admin</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="nome-usuario" class="text-sm text-gray-600"></span>
+      <button onclick="sair()"
+        class="text-sm text-red-600 hover:text-red-700 font-medium transition">
+        Sair
+      </button>
+    </div>
+  </nav>
+
+  <!-- Layout principal -->
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 min-h-screen bg-white border-r border-gray-200 p-4">
+      <nav class="space-y-1">
+        <a href="/admin" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Dashboard
+        </a>
+        <a href="/admin/licenciadas" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Licenciadas
+        </a>
+        <a href="/admin/comissoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Comissões
+        </a>
+        <a href="/admin/oportunidades" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Oportunidades
+        </a>
+        <a href="/admin/condicoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          Condições Comerciais
+        </a>
+        <a href="/admin/regras" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Regras Comerciais
+        </a>
+        <a href="/admin/solicitacoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          Solicitações de Clientes
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 p-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard</h2>
+
+      <!-- Cards de resumo — licenciadas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <p class="text-sm text-gray-500 mb-1">Total de Licenciadas</p>
+          <p id="total-licenciadas" class="text-3xl font-bold text-gray-800">—</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <p class="text-sm text-gray-500 mb-1">Licenciadas Ativas</p>
+          <p id="ativas" class="text-3xl font-bold text-green-600">—</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <p class="text-sm text-gray-500 mb-1">Licenciadas Inativas</p>
+          <p id="inativas" class="text-3xl font-bold text-gray-400">—</p>
+        </div>
+      </div>
+
+      <!-- Cards de resumo — Fase 2 e 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <p class="text-sm text-gray-500 mb-1">Comissões pendentes (R$)</p>
+          <p id="comissoes-pendentes" class="text-2xl font-bold text-yellow-600">—</p>
+          <p id="comissoes-count" class="text-xs text-gray-400 mt-1"></p>
+          <a href="/admin/comissoes" class="text-xs text-blue-600 hover:underline mt-2 inline-block">Ver comissões →</a>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <p class="text-sm text-gray-500 mb-1">Oportunidades abertas</p>
+          <p id="oportunidades-abertas" class="text-2xl font-bold text-blue-600">—</p>
+          <a href="/admin/oportunidades" class="text-xs text-blue-600 hover:underline mt-2 inline-block">Ver oportunidades →</a>
+        </div>
+        <div id="card-paradas" class="bg-white rounded-xl border border-gray-200 p-6">
+          <p class="text-sm text-gray-500 mb-1">Oportunidades paradas &gt;30d</p>
+          <p id="oportunidades-paradas" class="text-2xl font-bold text-orange-500">—</p>
+          <p class="text-xs text-gray-400 mt-1">Abertas sem movimentação</p>
+          <a href="/admin/oportunidades" class="text-xs text-blue-600 hover:underline mt-2 inline-block">Verificar →</a>
+        </div>
+        <div id="card-solicitacoes" class="bg-white rounded-xl border border-gray-200 p-6">
+          <p class="text-sm text-gray-500 mb-1">Solicitações aguardando análise</p>
+          <p id="solicitacoes-analise" class="text-2xl font-bold text-purple-600">—</p>
+          <p class="text-xs text-gray-400 mt-1">Enviadas / em análise</p>
+          <a href="/admin/solicitacoes" class="text-xs text-blue-600 hover:underline mt-2 inline-block">Ver solicitações →</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-gray-700">Licenciadas recentes</h3>
+          <a href="/admin/licenciadas" class="text-sm text-blue-600 hover:underline">Ver todas</a>
+        </div>
+        <div id="lista-recentes" class="text-sm text-gray-500">Carregando…</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    // Verifica autenticação e role
+    const usuario = verificarAuth('admin');
+    document.getElementById('nome-usuario').textContent = usuario.nome;
+
+    async function carregarDashboard() {
+      try {
+        // Carregar dados em paralelo para melhor performance
+        const [licenciadas, resumoComissoes, resumoOportunidades, resumoSolicitacoes] = await Promise.all([
+          api.get('/api/v1/licenciadas/?limit=100'),
+          api.get('/api/v1/comissoes/resumo').catch(() => ({ total_pendentes_valor: 0, total_pendentes_count: 0 })),
+          api.get('/api/v1/oportunidades/resumo').catch(() => ({ total_abertas: 0, paradas_30d: 0 })),
+          api.get('/api/v1/solicitacoes-clientes/resumo').catch(() => ({ aguardando_analise: 0 })),
+        ]);
+
+        const total = licenciadas.length;
+        const ativas = licenciadas.filter(l => l.ativa).length;
+
+        document.getElementById('total-licenciadas').textContent = total;
+        document.getElementById('ativas').textContent = ativas;
+        document.getElementById('inativas').textContent = total - ativas;
+
+        // Cards da Fase 2
+        document.getElementById('comissoes-pendentes').textContent =
+          `R$ ${Number(resumoComissoes.total_pendentes_valor).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+        document.getElementById('comissoes-count').textContent =
+          `${resumoComissoes.total_pendentes_count} comissão(ões)`;
+
+        document.getElementById('oportunidades-abertas').textContent = resumoOportunidades.total_abertas;
+        document.getElementById('oportunidades-paradas').textContent = resumoOportunidades.paradas_30d;
+
+        // Destaque visual se há oportunidades paradas
+        if (resumoOportunidades.paradas_30d > 0) {
+          document.getElementById('card-paradas').classList.replace('border-gray-200', 'border-orange-300');
+        }
+
+        document.getElementById('solicitacoes-analise').textContent = resumoSolicitacoes.aguardando_analise;
+        // Alerta visual se há solicitações aguardando
+        if (resumoSolicitacoes.aguardando_analise > 0) {
+          document.getElementById('card-solicitacoes').classList.replace('border-gray-200', 'border-purple-300');
+        }
+
+        const recentes = licenciadas.slice(0, 5);
+        const container = document.getElementById('lista-recentes');
+
+        if (recentes.length === 0) {
+          container.innerHTML = '<p class="text-gray-400">Nenhuma licenciada cadastrada ainda.</p>';
+          return;
+        }
+
+        container.innerHTML = `
+          <table class="w-full">
+            <thead>
+              <tr class="text-left text-xs text-gray-400 border-b border-gray-100">
+                <th class="pb-2 font-medium">Nome</th>
+                <th class="pb-2 font-medium">Cidade/UF</th>
+                <th class="pb-2 font-medium">Responsável</th>
+                <th class="pb-2 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+              ${recentes.map(l => `
+                <tr class="text-sm">
+                  <td class="py-2.5 font-medium text-gray-800">${l.nome}</td>
+                  <td class="py-2.5 text-gray-500">${l.cidade}/${l.estado}</td>
+                  <td class="py-2.5 text-gray-500">${l.responsavel}</td>
+                  <td class="py-2.5">
+                    ${l.ativa
+                      ? '<span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full">Ativa</span>'
+                      : '<span class="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded-full">Inativa</span>'
+                    }
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        document.getElementById('lista-recentes').innerHTML =
+          `<p class="text-red-500">Erro ao carregar dados: ${err.message}</p>`;
+      }
+    }
+
+    carregarDashboard();
+
+    function sair() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/';
+    }
+  </script>
+</body>
+</html>

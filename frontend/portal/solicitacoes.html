@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitar Cadastro de Cliente — Portal Licenciadas CPE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+        </svg>
+      </div>
+      <span class="font-semibold text-gray-800">Portal Licenciadas CPE</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="nome-usuario" class="text-sm text-gray-600"></span>
+      <button onclick="sair()" class="text-sm text-red-600 hover:text-red-700 font-medium transition">Sair</button>
+    </div>
+  </nav>
+
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 min-h-screen bg-white border-r border-gray-200 p-4">
+      <nav class="space-y-1">
+        <a href="/portal" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          Dashboard
+        </a>
+        <a href="/portal/comissoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Minhas Comissões
+        </a>
+        <a href="/portal/oportunidades" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Minhas Oportunidades
+        </a>
+        <a href="/portal/condicoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          Minhas Condições
+        </a>
+        <a href="/portal/regras" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Regras e Orientações
+        </a>
+        <a href="/portal/solicitacoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+          Solicitar Cadastro
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 p-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-800">Solicitar Cadastro de Cliente</h2>
+          <p class="text-gray-500 text-sm mt-1">Envie solicitações de cadastro de novos clientes para a equipe CPE.</p>
+        </div>
+        <button onclick="abrirFormulario()"
+          class="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+          Nova Solicitação
+        </button>
+      </div>
+
+      <!-- Lista de solicitações -->
+      <div id="lista-solicitacoes">
+        <div class="p-8 text-center text-gray-400">Carregando…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Criar / Editar solicitação -->
+  <div id="modal-form" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl p-6 mx-4 max-h-screen overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="form-titulo" class="text-lg font-semibold text-gray-800">Nova Solicitação</h3>
+        <button onclick="fecharFormulario()" class="text-gray-400 hover:text-gray-600 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <input type="hidden" id="form-id" />
+
+      <!-- Checklist visual de preenchimento -->
+      <div class="bg-gray-50 rounded-lg p-4 mb-5">
+        <p class="text-xs font-semibold text-gray-500 mb-2">Campos preenchidos</p>
+        <div id="checklist" class="grid grid-cols-2 gap-1 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Razão Social *</label>
+          <input id="f-razao_social" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nome Fantasia</label>
+          <input id="f-nome_fantasia" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">CNPJ / CPF *</label>
+          <input id="f-cnpj_cpf" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Inscrição Estadual</label>
+          <input id="f-inscricao_estadual" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
+          <input id="f-telefone" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Responsável</label>
+          <input id="f-responsavel" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Vendedor</label>
+          <input id="f-vendedor" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">E-mail Financeiro</label>
+          <input id="f-email_financeiro" type="email" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">E-mail Fiscal</label>
+          <input id="f-email_fiscal" type="email" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div class="col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Endereço Completo</label>
+          <input id="f-endereco_completo" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Operação</label>
+          <input id="f-tipo_operacao" type="text" placeholder="Ex.: venda, locação…" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Produto de Interesse</label>
+          <input id="f-produto_interesse" type="text" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div class="col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Documentos necessários</label>
+          <textarea id="f-documentos_necessarios" rows="2" oninput="atualizarChecklist()"
+            placeholder="Liste os documentos que o cliente enviará…"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none resize-none"></textarea>
+        </div>
+        <div class="col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+          <textarea id="f-observacoes" rows="2" oninput="atualizarChecklist()"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none resize-none"></textarea>
+        </div>
+      </div>
+
+      <div id="form-erro" class="mt-3 text-sm text-red-600 hidden"></div>
+
+      <div class="flex justify-end gap-2 mt-6">
+        <button onclick="fecharFormulario()"
+          class="px-4 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition">
+          Cancelar
+        </button>
+        <button onclick="salvarRascunho()"
+          class="px-4 py-2 text-sm font-medium border border-emerald-300 rounded-lg text-emerald-700 hover:bg-emerald-50 transition">
+          Salvar Rascunho
+        </button>
+        <button onclick="enviarSolicitacao()"
+          class="px-4 py-2 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">
+          Enviar para CPE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    const usuario = verificarAuth('licenciada');
+    document.getElementById('nome-usuario').textContent = usuario.nome;
+
+    const CAMPOS_CHECKLIST = [
+      { id: 'f-razao_social', label: 'Razão Social', obrigatorio: true },
+      { id: 'f-cnpj_cpf', label: 'CNPJ/CPF', obrigatorio: true },
+      { id: 'f-nome_fantasia', label: 'Nome Fantasia', obrigatorio: false },
+      { id: 'f-telefone', label: 'Telefone', obrigatorio: false },
+      { id: 'f-responsavel', label: 'Responsável', obrigatorio: false },
+      { id: 'f-vendedor', label: 'Vendedor', obrigatorio: false },
+      { id: 'f-email_financeiro', label: 'E-mail Financeiro', obrigatorio: false },
+      { id: 'f-email_fiscal', label: 'E-mail Fiscal', obrigatorio: false },
+      { id: 'f-endereco_completo', label: 'Endereço', obrigatorio: false },
+      { id: 'f-tipo_operacao', label: 'Tipo Operação', obrigatorio: false },
+      { id: 'f-produto_interesse', label: 'Produto', obrigatorio: false },
+    ];
+
+    const STATUS_LABELS = {
+      rascunho: 'Rascunho',
+      enviado: 'Enviado',
+      em_analise: 'Em Análise',
+      aprovado: 'Aprovado',
+      recusado: 'Recusado',
+      aguardando_correcao: 'Aguardando Correção',
+      cadastrado: 'Cadastrado',
+    };
+
+    const STATUS_CORES = {
+      rascunho: 'bg-gray-100 text-gray-600',
+      enviado: 'bg-blue-100 text-blue-700',
+      em_analise: 'bg-yellow-100 text-yellow-700',
+      aprovado: 'bg-green-100 text-green-700',
+      recusado: 'bg-red-100 text-red-700',
+      aguardando_correcao: 'bg-orange-100 text-orange-700',
+      cadastrado: 'bg-emerald-100 text-emerald-700',
+    };
+
+    function atualizarChecklist() {
+      const el = document.getElementById('checklist');
+      el.innerHTML = CAMPOS_CHECKLIST.map(c => {
+        const preenchido = !!(document.getElementById(c.id) || {}).value?.trim();
+        const cor = preenchido ? 'text-emerald-600' : (c.obrigatorio ? 'text-red-400' : 'text-gray-400');
+        const icone = preenchido
+          ? '<svg class="w-3 h-3 inline mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>'
+          : '<svg class="w-3 h-3 inline mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01" /></svg>';
+        return `<span class="${cor}">${icone}${c.label}${c.obrigatorio ? ' *' : ''}</span>`;
+      }).join('');
+    }
+
+    function lerFormulario() {
+      return {
+        razao_social: document.getElementById('f-razao_social').value.trim() || null,
+        nome_fantasia: document.getElementById('f-nome_fantasia').value.trim() || null,
+        cnpj_cpf: document.getElementById('f-cnpj_cpf').value.trim() || null,
+        inscricao_estadual: document.getElementById('f-inscricao_estadual').value.trim() || null,
+        endereco_completo: document.getElementById('f-endereco_completo').value.trim() || null,
+        email_financeiro: document.getElementById('f-email_financeiro').value.trim() || null,
+        email_fiscal: document.getElementById('f-email_fiscal').value.trim() || null,
+        telefone: document.getElementById('f-telefone').value.trim() || null,
+        responsavel: document.getElementById('f-responsavel').value.trim() || null,
+        vendedor: document.getElementById('f-vendedor').value.trim() || null,
+        tipo_operacao: document.getElementById('f-tipo_operacao').value.trim() || null,
+        produto_interesse: document.getElementById('f-produto_interesse').value.trim() || null,
+        documentos_necessarios: document.getElementById('f-documentos_necessarios').value.trim() || null,
+        observacoes: document.getElementById('f-observacoes').value.trim() || null,
+      };
+    }
+
+    function preencherFormulario(s) {
+      ['razao_social','nome_fantasia','cnpj_cpf','inscricao_estadual','endereco_completo',
+       'email_financeiro','email_fiscal','telefone','responsavel','vendedor',
+       'tipo_operacao','produto_interesse','documentos_necessarios','observacoes'].forEach(campo => {
+        const el = document.getElementById(`f-${campo}`);
+        if (el) el.value = s[campo] || '';
+      });
+      atualizarChecklist();
+    }
+
+    async function carregarSolicitacoes() {
+      try {
+        const lista = await api.get('/api/v1/solicitacoes-clientes/');
+        renderizarLista(lista);
+      } catch (err) {
+        document.getElementById('lista-solicitacoes').innerHTML =
+          `<p class="text-red-500">Erro ao carregar: ${err.message}</p>`;
+      }
+    }
+
+    function renderizarLista(lista) {
+      const el = document.getElementById('lista-solicitacoes');
+      if (!lista.length) {
+        el.innerHTML = `
+          <div class="bg-white rounded-xl border border-gray-200 p-12 text-center">
+            <svg class="w-12 h-12 text-gray-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <p class="text-gray-400 mb-4">Você ainda não tem solicitações.</p>
+            <button onclick="abrirFormulario()"
+              class="px-4 py-2 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">
+              Criar primeira solicitação
+            </button>
+          </div>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="space-y-3">
+          ${lista.map(s => {
+            const editavel = s.status === 'rascunho' || s.status === 'aguardando_correcao';
+            const preenchidos = [s.razao_social, s.cnpj_cpf, s.email_financeiro, s.telefone,
+              s.responsavel, s.vendedor, s.endereco_completo, s.tipo_operacao, s.produto_interesse]
+              .filter(Boolean).length;
+            const total = 9;
+            const pct = Math.round((preenchidos / total) * 100);
+
+            return `
+            <div class="bg-white rounded-xl border border-gray-200 p-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1">
+                    <h4 class="font-semibold text-gray-800">${s.razao_social}</h4>
+                    <span class="inline-block text-xs font-medium px-2 py-0.5 rounded-full ${STATUS_CORES[s.status] || 'bg-gray-100 text-gray-600'}">
+                      ${STATUS_LABELS[s.status] || s.status}
+                    </span>
+                  </div>
+                  <p class="text-xs text-gray-400">CNPJ/CPF: ${s.cnpj_cpf || '—'} · Criado em ${new Date(s.created_at).toLocaleDateString('pt-BR')}</p>
+
+                  <!-- Barra de progresso de preenchimento -->
+                  <div class="mt-2 flex items-center gap-2">
+                    <div class="flex-1 bg-gray-100 rounded-full h-1.5">
+                      <div class="h-1.5 rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-blue-400'}" style="width:${pct}%"></div>
+                    </div>
+                    <span class="text-xs text-gray-400">${pct}% preenchido</span>
+                  </div>
+
+                  ${s.status === 'aguardando_correcao' ? `
+                    <div class="mt-2 p-2 bg-orange-50 border border-orange-200 rounded-lg text-xs text-orange-700">
+                      <strong>Correção solicitada.</strong> Edite os dados e reenvie para a CPE.
+                    </div>` : ''}
+                  ${s.observacoes && s.status === 'recusado' ? `
+                    <div class="mt-2 p-2 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">
+                      ${s.observacoes.split('\n').pop()}
+                    </div>` : ''}
+                </div>
+
+                <div class="flex gap-2 shrink-0">
+                  ${editavel ? `
+                    <button onclick="abrirEdicao(${JSON.stringify(s).replace(/"/g, '&quot;')})"
+                      class="px-3 py-1.5 text-xs font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition">
+                      Editar
+                    </button>
+                    ${s.status !== 'enviado' ? `
+                    <button onclick="enviarExistente(${s.id})"
+                      class="px-3 py-1.5 text-xs font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">
+                      Enviar
+                    </button>` : ''}
+                  ` : ''}
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function abrirFormulario() {
+      document.getElementById('form-id').value = '';
+      document.getElementById('form-titulo').textContent = 'Nova Solicitação';
+      ['razao_social','nome_fantasia','cnpj_cpf','inscricao_estadual','endereco_completo',
+       'email_financeiro','email_fiscal','telefone','responsavel','vendedor',
+       'tipo_operacao','produto_interesse','documentos_necessarios','observacoes'].forEach(c => {
+        const el = document.getElementById(`f-${c}`);
+        if (el) el.value = '';
+      });
+      document.getElementById('form-erro').classList.add('hidden');
+      atualizarChecklist();
+      document.getElementById('modal-form').classList.remove('hidden');
+    }
+
+    function abrirEdicao(s) {
+      document.getElementById('form-id').value = s.id;
+      document.getElementById('form-titulo').textContent = 'Editar Solicitação';
+      preencherFormulario(s);
+      document.getElementById('form-erro').classList.add('hidden');
+      document.getElementById('modal-form').classList.remove('hidden');
+    }
+
+    function fecharFormulario() {
+      document.getElementById('modal-form').classList.add('hidden');
+    }
+
+    async function salvarRascunho() {
+      const id = document.getElementById('form-id').value;
+      const dados = lerFormulario();
+
+      if (!dados.razao_social || !dados.cnpj_cpf) {
+        document.getElementById('form-erro').textContent = 'Razão Social e CNPJ/CPF são obrigatórios.';
+        document.getElementById('form-erro').classList.remove('hidden');
+        return;
+      }
+
+      try {
+        if (id) {
+          await api.put(`/api/v1/solicitacoes-clientes/${id}`, dados);
+        } else {
+          await api.post('/api/v1/solicitacoes-clientes/', dados);
+        }
+        fecharFormulario();
+        await carregarSolicitacoes();
+      } catch (err) {
+        document.getElementById('form-erro').textContent = err.message;
+        document.getElementById('form-erro').classList.remove('hidden');
+      }
+    }
+
+    async function enviarSolicitacao() {
+      const id = document.getElementById('form-id').value;
+      const dados = { ...lerFormulario(), status: 'enviado' };
+
+      if (!dados.razao_social || !dados.cnpj_cpf) {
+        document.getElementById('form-erro').textContent = 'Razão Social e CNPJ/CPF são obrigatórios.';
+        document.getElementById('form-erro').classList.remove('hidden');
+        return;
+      }
+
+      try {
+        if (id) {
+          await api.put(`/api/v1/solicitacoes-clientes/${id}`, dados);
+        } else {
+          // Cria e depois envia
+          const criado = await api.post('/api/v1/solicitacoes-clientes/', lerFormulario());
+          await api.put(`/api/v1/solicitacoes-clientes/${criado.id}`, { status: 'enviado' });
+        }
+        fecharFormulario();
+        await carregarSolicitacoes();
+      } catch (err) {
+        document.getElementById('form-erro').textContent = err.message;
+        document.getElementById('form-erro').classList.remove('hidden');
+      }
+    }
+
+    async function enviarExistente(id) {
+      if (!confirm('Enviar esta solicitação para análise da CPE?')) return;
+      try {
+        await api.put(`/api/v1/solicitacoes-clientes/${id}`, { status: 'enviado' });
+        await carregarSolicitacoes();
+      } catch (err) {
+        alert('Erro ao enviar: ' + err.message);
+      }
+    }
+
+    carregarSolicitacoes();
+
+    function sair() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/';
+    }
+  </script>
+</body>
+</html>

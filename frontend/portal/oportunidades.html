@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas Oportunidades — Portal Licenciadas CPE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+        </svg>
+      </div>
+      <span class="font-semibold text-gray-800">Portal Licenciadas CPE</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="nome-usuario" class="text-sm text-gray-600"></span>
+      <button onclick="sair()" class="text-sm text-red-600 hover:text-red-700 font-medium transition">Sair</button>
+    </div>
+  </nav>
+
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 min-h-screen bg-white border-r border-gray-200 p-4">
+      <nav class="space-y-1">
+        <a href="/portal" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          Dashboard
+        </a>
+        <a href="/portal/comissoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Minhas Comissões
+        </a>
+        <a href="/portal/oportunidades" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Minhas Oportunidades
+        </a>
+        <a href="/portal/condicoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          Minhas Condições
+        </a>
+        <a href="/portal/regras" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Regras e Orientações
+        </a>
+        <a href="/portal/solicitacoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+          Solicitar Cadastro
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 p-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Minhas Oportunidades</h2>
+      <p class="text-gray-500 text-sm mb-6">Acompanhe o andamento das suas oportunidades.</p>
+
+      <!-- Card de resumo -->
+      <div class="bg-white rounded-xl border border-gray-200 p-6 mb-8 max-w-xs">
+        <p class="text-sm text-gray-500 mb-1">Oportunidades abertas</p>
+        <p id="total-abertas" class="text-3xl font-bold text-gray-800">—</p>
+      </div>
+
+      <!-- Filtros -->
+      <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Fase</label>
+            <select id="filtro-fase" onchange="aplicarFiltros()" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">Todas</option>
+              <option value="prospeccao">Prospecção</option>
+              <option value="qualificacao">Qualificação</option>
+              <option value="proposta">Proposta</option>
+              <option value="negociacao">Negociação</option>
+              <option value="fechado_ganho">Fechado — ganho</option>
+              <option value="fechado_perdido">Fechado — perdido</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Status</label>
+            <select id="filtro-status" onchange="aplicarFiltros()" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">Todos</option>
+              <option value="aberta">Aberta</option>
+              <option value="ganha">Ganha</option>
+              <option value="perdida">Perdida</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="limparFiltros()" class="w-full px-3 py-2 text-sm text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+              Limpar filtros
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div id="tabela-container">
+          <p class="text-gray-400 text-sm p-6">Carregando…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    const usuario = verificarAuth('licenciada');
+    document.getElementById('nome-usuario').textContent = usuario.nome;
+
+    const LABELS_FASE = {
+      prospeccao: 'Prospecção', qualificacao: 'Qualificação', proposta: 'Proposta',
+      negociacao: 'Negociação', fechado_ganho: 'Fechado — ganho', fechado_perdido: 'Fechado — perdido',
+    };
+    const CORES_STATUS = {
+      aberta: 'bg-blue-100 text-blue-700', ganha: 'bg-emerald-100 text-emerald-700',
+      perdida: 'bg-red-100 text-red-700', cancelada: 'bg-gray-100 text-gray-500',
+    };
+    const CORES_FASE = {
+      prospeccao: 'bg-gray-100 text-gray-600', qualificacao: 'bg-yellow-100 text-yellow-700',
+      proposta: 'bg-orange-100 text-orange-700', negociacao: 'bg-purple-100 text-purple-700',
+      fechado_ganho: 'bg-emerald-100 text-emerald-700', fechado_perdido: 'bg-red-100 text-red-700',
+    };
+
+    async function init() {
+      try {
+        const resumo = await api.get('/api/v1/portal/resumo');
+        document.getElementById('total-abertas').textContent = resumo.oportunidades_abertas ?? '—';
+      } catch (_) {}
+      await aplicarFiltros();
+    }
+
+    async function aplicarFiltros() {
+      const fase = document.getElementById('filtro-fase').value;
+      const status = document.getElementById('filtro-status').value;
+
+      let url = '/api/v1/oportunidades/?limit=200';
+      if (fase) url += `&fase=${fase}`;
+      if (status) url += `&status=${status}`;
+
+      const container = document.getElementById('tabela-container');
+      container.innerHTML = '<p class="text-gray-400 text-sm p-6">Carregando…</p>';
+
+      try {
+        const dados = await api.get(url);
+        renderTabela(dados);
+      } catch (err) {
+        container.innerHTML = `<p class="text-red-500 text-sm p-6">Erro: ${err.message}</p>`;
+      }
+    }
+
+    function limparFiltros() {
+      document.getElementById('filtro-fase').value = '';
+      document.getElementById('filtro-status').value = '';
+      aplicarFiltros();
+    }
+
+    function renderTabela(dados) {
+      const container = document.getElementById('tabela-container');
+      if (!dados.length) {
+        container.innerHTML = '<p class="text-gray-400 text-sm p-6">Nenhuma oportunidade encontrada.</p>';
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="px-6 py-3 border-b border-gray-100 text-sm text-gray-500">${dados.length} oportunidade(s)</div>
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-100">
+            <tr class="text-left text-xs text-gray-500 font-medium">
+              <th class="px-4 py-3">Nome / Cliente</th>
+              <th class="px-4 py-3">Fase</th>
+              <th class="px-4 py-3 text-right">Valor estimado</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Última mov.</th>
+              <th class="px-4 py-3">Fechamento previsto</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-50">
+            ${dados.map(o => `
+              <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3">
+                  <p class="font-medium text-gray-800">${o.nome}</p>
+                  <p class="text-xs text-gray-500">${o.cliente}</p>
+                </td>
+                <td class="px-4 py-3">
+                  <span class="text-xs px-2 py-0.5 rounded-full font-medium ${CORES_FASE[o.fase] || ''}">
+                    ${LABELS_FASE[o.fase] || o.fase}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-right text-gray-700">
+                  ${o.valor_estimado != null
+                    ? `R$ ${Number(o.valor_estimado).toLocaleString('pt-BR', {minimumFractionDigits:2})}`
+                    : '—'}
+                </td>
+                <td class="px-4 py-3">
+                  <span class="text-xs px-2 py-0.5 rounded-full font-medium ${CORES_STATUS[o.status] || ''}">
+                    ${o.status.charAt(0).toUpperCase() + o.status.slice(1)}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-xs text-gray-500">
+                  ${new Date(o.data_ultima_movimentacao).toLocaleDateString('pt-BR')}
+                  ${o.status === 'aberta' && o.dias_parada >= 30
+                    ? `<span class="ml-1 text-orange-500 font-medium">(${o.dias_parada}d)</span>` : ''}
+                </td>
+                <td class="px-4 py-3 text-xs text-gray-500">
+                  ${o.data_fechamento_prevista
+                    ? new Date(o.data_fechamento_prevista).toLocaleDateString('pt-BR') : '—'}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function sair() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/';
+    }
+
+    init();
+  </script>
+</body>
+</html>

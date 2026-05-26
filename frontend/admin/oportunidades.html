@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oportunidades — Portal Licenciadas CPE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+        </svg>
+      </div>
+      <span class="font-semibold text-gray-800">Portal Licenciadas CPE</span>
+      <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Admin</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="nome-usuario" class="text-sm text-gray-600"></span>
+      <button onclick="sair()" class="text-sm text-red-600 hover:text-red-700 font-medium transition">Sair</button>
+    </div>
+  </nav>
+
+  <div class="flex">
+    <!-- Sidebar -->
+    <aside class="w-60 min-h-screen bg-white border-r border-gray-200 p-4">
+      <nav class="space-y-1">
+        <a href="/admin" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          Dashboard
+        </a>
+        <a href="/admin/licenciadas" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          Licenciadas
+        </a>
+        <a href="/admin/comissoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          Comissões
+        </a>
+        <a href="/admin/oportunidades" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Oportunidades
+        </a>
+        <a href="/admin/condicoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          Condições Comerciais
+        </a>
+        <a href="/admin/regras" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          Regras Comerciais
+        </a>
+        <a href="/admin/solicitacoes" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          Solicitações de Clientes
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="flex-1 p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Oportunidades</h2>
+        <div class="flex gap-2">
+          <button onclick="abrirImportar()" class="flex items-center gap-2 px-4 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+            Importar CSV/XLSX
+          </button>
+          <button onclick="abrirCriar()" class="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-blue-600 rounded-lg text-white hover:bg-blue-700 transition">
+            + Nova oportunidade
+          </button>
+        </div>
+      </div>
+
+      <!-- Alerta: oportunidades paradas -->
+      <div id="alerta-paradas" class="hidden bg-orange-50 border border-orange-200 rounded-xl p-4 mb-6">
+        <div class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+          <p class="text-sm text-orange-700 font-medium" id="texto-alerta-paradas"></p>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Licenciada</label>
+            <select id="filtro-licenciada" onchange="aplicarFiltros()" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Fase</label>
+            <select id="filtro-fase" onchange="aplicarFiltros()" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">Todas</option>
+              <option value="prospeccao">Prospecção</option>
+              <option value="qualificacao">Qualificação</option>
+              <option value="proposta">Proposta</option>
+              <option value="negociacao">Negociação</option>
+              <option value="fechado_ganho">Fechado — ganho</option>
+              <option value="fechado_perdido">Fechado — perdido</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-500 mb-1">Status</label>
+            <select id="filtro-status" onchange="aplicarFiltros()" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">Todos</option>
+              <option value="aberta">Aberta</option>
+              <option value="ganha">Ganha</option>
+              <option value="perdida">Perdida</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="limparFiltros()" class="w-full px-3 py-2 text-sm text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+              Limpar filtros
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div id="tabela-container" class="overflow-x-auto">
+          <p class="text-gray-400 text-sm p-6">Carregando…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: criar/editar oportunidade -->
+  <div id="modal-form" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-screen overflow-y-auto">
+      <div class="flex items-center justify-between p-6 border-b border-gray-100">
+        <h3 id="titulo-modal" class="font-semibold text-gray-800">Nova oportunidade</h3>
+        <button onclick="fecharModal('modal-form')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="erro-form" class="hidden bg-red-50 text-red-600 text-sm rounded-lg p-3"></div>
+        <input type="hidden" id="form-id" />
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Licenciada *</label>
+            <select id="form-licenciada" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Nome da oportunidade *</label>
+            <input type="text" id="form-nome" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Cliente *</label>
+            <input type="text" id="form-cliente" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Fase</label>
+            <select id="form-fase" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="prospeccao">Prospecção</option>
+              <option value="qualificacao">Qualificação</option>
+              <option value="proposta">Proposta</option>
+              <option value="negociacao">Negociação</option>
+              <option value="fechado_ganho">Fechado — ganho</option>
+              <option value="fechado_perdido">Fechado — perdido</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Status</label>
+            <select id="form-status" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="aberta">Aberta</option>
+              <option value="ganha">Ganha</option>
+              <option value="perdida">Perdida</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Valor estimado (R$)</label>
+            <input type="number" step="0.01" id="form-valor" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Fechamento previsto</label>
+            <input type="date" id="form-fechamento" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Vendedor responsável</label>
+            <input type="text" id="form-vendedor" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Origem</label>
+            <input type="text" id="form-origem" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-gray-600 mb-1">Motivo de perda</label>
+            <textarea id="form-motivo" rows="2" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 p-6 border-t border-gray-100">
+        <button onclick="fecharModal('modal-form')" class="px-4 py-2 text-sm text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50">Cancelar</button>
+        <button onclick="salvarOportunidade()" class="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: importar -->
+  <div id="modal-importar" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl w-full max-w-md">
+      <div class="flex items-center justify-between p-6 border-b border-gray-100">
+        <h3 class="font-semibold text-gray-800">Importar oportunidades</h3>
+        <button onclick="fecharModal('modal-importar')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-blue-50 text-blue-700 text-xs rounded-lg p-3">
+          <p class="font-medium mb-1">Colunas obrigatórias:</p>
+          <p class="font-mono">licenciada_id, nome, cliente</p>
+          <p class="mt-1">Opcional: fase, status, valor_estimado, vendedor_responsavel, origem</p>
+        </div>
+        <div id="resultado-import" class="hidden"></div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Arquivo CSV ou XLSX</label>
+          <input type="file" id="arquivo-import" accept=".csv,.xlsx" class="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:border file:border-gray-200 file:rounded-lg file:text-sm file:font-medium file:text-gray-700 file:bg-gray-50 hover:file:bg-gray-100" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 p-6 border-t border-gray-100">
+        <button onclick="fecharModal('modal-importar')" class="px-4 py-2 text-sm text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50">Fechar</button>
+        <button onclick="executarImporte()" class="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">Importar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    const usuario = verificarAuth('admin');
+    document.getElementById('nome-usuario').textContent = usuario.nome;
+
+    const LABELS_FASE = {
+      prospeccao: 'Prospecção', qualificacao: 'Qualificação', proposta: 'Proposta',
+      negociacao: 'Negociação', fechado_ganho: 'Fechado — ganho', fechado_perdido: 'Fechado — perdido',
+    };
+    const CORES_STATUS = {
+      aberta: 'bg-blue-100 text-blue-700', ganha: 'bg-green-100 text-green-700',
+      perdida: 'bg-red-100 text-red-700', cancelada: 'bg-gray-100 text-gray-500',
+    };
+    const CORES_FASE = {
+      prospeccao: 'bg-gray-100 text-gray-600', qualificacao: 'bg-yellow-100 text-yellow-700',
+      proposta: 'bg-orange-100 text-orange-700', negociacao: 'bg-purple-100 text-purple-700',
+      fechado_ganho: 'bg-green-100 text-green-700', fechado_perdido: 'bg-red-100 text-red-700',
+    };
+
+    let licenciadas = [];
+    let modoEdicao = false;
+
+    async function init() {
+      licenciadas = await api.get('/api/v1/licenciadas/?limit=200');
+      preencherSelects();
+      await carregarAlerta();
+      await aplicarFiltros();
+    }
+
+    function preencherSelects() {
+      ['filtro-licenciada', 'form-licenciada'].forEach(id => {
+        const sel = document.getElementById(id);
+        const comTodos = id.startsWith('filtro');
+        sel.innerHTML = comTodos ? '<option value="">Todas</option>' : '<option value="">Selecione…</option>';
+        licenciadas.filter(l => l.ativa).forEach(l => {
+          const opt = document.createElement('option');
+          opt.value = l.id; opt.textContent = l.nome;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    async function carregarAlerta() {
+      try {
+        const resumo = await api.get('/api/v1/oportunidades/resumo');
+        if (resumo.paradas_30d > 0) {
+          document.getElementById('texto-alerta-paradas').textContent =
+            `${resumo.paradas_30d} oportunidade(s) aberta(s) sem movimentação há mais de 30 dias.`;
+          document.getElementById('alerta-paradas').classList.remove('hidden');
+        }
+      } catch (_) {}
+    }
+
+    async function aplicarFiltros() {
+      const licenciada = document.getElementById('filtro-licenciada').value;
+      const fase = document.getElementById('filtro-fase').value;
+      const status = document.getElementById('filtro-status').value;
+
+      let url = '/api/v1/oportunidades/?limit=200';
+      if (licenciada) url += `&licenciada_id=${licenciada}`;
+      if (fase) url += `&fase=${fase}`;
+      if (status) url += `&status=${status}`;
+
+      const container = document.getElementById('tabela-container');
+      container.innerHTML = '<p class="text-gray-400 text-sm p-6">Carregando…</p>';
+
+      try {
+        const dados = await api.get(url);
+        renderTabela(dados);
+      } catch (err) {
+        container.innerHTML = `<p class="text-red-500 text-sm p-6">Erro: ${err.message}</p>`;
+      }
+    }
+
+    function limparFiltros() {
+      document.getElementById('filtro-licenciada').value = '';
+      document.getElementById('filtro-fase').value = '';
+      document.getElementById('filtro-status').value = '';
+      aplicarFiltros();
+    }
+
+    function renderTabela(dados) {
+      const container = document.getElementById('tabela-container');
+      if (!dados.length) {
+        container.innerHTML = '<p class="text-gray-400 text-sm p-6">Nenhuma oportunidade encontrada.</p>';
+        return;
+      }
+
+      const totalValor = dados.reduce((s, o) => s + (o.valor_estimado || 0), 0);
+
+      container.innerHTML = `
+        <div class="px-6 py-3 border-b border-gray-100 text-sm text-gray-500">
+          ${dados.length} registro(s) — Valor estimado total: <strong class="text-gray-800">R$ ${totalValor.toLocaleString('pt-BR', {minimumFractionDigits:2})}</strong>
+        </div>
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-100">
+            <tr class="text-left text-xs text-gray-500 font-medium">
+              <th class="px-4 py-3">Licenciada</th>
+              <th class="px-4 py-3">Nome / Cliente</th>
+              <th class="px-4 py-3">Fase</th>
+              <th class="px-4 py-3 text-right">Valor estimado</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Última mov.</th>
+              <th class="px-4 py-3 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-50">
+            ${dados.map(o => {
+              const parada = o.status === 'aberta' && o.dias_parada >= 30;
+              const rowClass = parada ? 'bg-orange-50 hover:bg-orange-100' : 'hover:bg-gray-50';
+              return `
+              <tr class="${rowClass}">
+                <td class="px-4 py-3 font-medium text-gray-800">${o.licenciada_nome || '—'}</td>
+                <td class="px-4 py-3">
+                  <p class="font-medium text-gray-800">${o.nome}</p>
+                  <p class="text-xs text-gray-500">${o.cliente}</p>
+                  ${parada ? `<span class="text-xs text-orange-600 font-medium">⚠ ${o.dias_parada}d sem mov.</span>` : ''}
+                </td>
+                <td class="px-4 py-3">
+                  <span class="text-xs px-2 py-0.5 rounded-full font-medium ${CORES_FASE[o.fase] || ''}">
+                    ${LABELS_FASE[o.fase] || o.fase}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-right text-gray-700">
+                  ${o.valor_estimado != null
+                    ? `R$ ${Number(o.valor_estimado).toLocaleString('pt-BR', {minimumFractionDigits:2})}`
+                    : '—'}
+                </td>
+                <td class="px-4 py-3">
+                  <span class="text-xs px-2 py-0.5 rounded-full font-medium ${CORES_STATUS[o.status] || ''}">
+                    ${o.status.charAt(0).toUpperCase() + o.status.slice(1)}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-xs text-gray-500">
+                  ${new Date(o.data_ultima_movimentacao).toLocaleDateString('pt-BR')}
+                </td>
+                <td class="px-4 py-3 text-center">
+                  <button onclick='abrirEditar(${JSON.stringify(o)})' class="text-xs text-blue-600 hover:underline">Editar</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function abrirCriar() {
+      modoEdicao = false;
+      document.getElementById('titulo-modal').textContent = 'Nova oportunidade';
+      document.getElementById('form-id').value = '';
+      document.getElementById('form-nome').value = '';
+      document.getElementById('form-cliente').value = '';
+      document.getElementById('form-licenciada').value = '';
+      document.getElementById('form-fase').value = 'prospeccao';
+      document.getElementById('form-status').value = 'aberta';
+      document.getElementById('form-valor').value = '';
+      document.getElementById('form-fechamento').value = '';
+      document.getElementById('form-vendedor').value = '';
+      document.getElementById('form-origem').value = '';
+      document.getElementById('form-motivo').value = '';
+      document.getElementById('erro-form').classList.add('hidden');
+      document.getElementById('modal-form').classList.remove('hidden');
+    }
+
+    function abrirEditar(o) {
+      modoEdicao = true;
+      document.getElementById('titulo-modal').textContent = 'Editar oportunidade';
+      document.getElementById('form-id').value = o.id;
+      document.getElementById('form-nome').value = o.nome;
+      document.getElementById('form-cliente').value = o.cliente;
+      document.getElementById('form-licenciada').value = o.licenciada_id;
+      document.getElementById('form-fase').value = o.fase;
+      document.getElementById('form-status').value = o.status;
+      document.getElementById('form-valor').value = o.valor_estimado || '';
+      document.getElementById('form-fechamento').value = o.data_fechamento_prevista
+        ? o.data_fechamento_prevista.substring(0, 10) : '';
+      document.getElementById('form-vendedor').value = o.vendedor_responsavel || '';
+      document.getElementById('form-origem').value = o.origem || '';
+      document.getElementById('form-motivo').value = o.motivo_perda || '';
+      document.getElementById('erro-form').classList.add('hidden');
+      document.getElementById('modal-form').classList.remove('hidden');
+    }
+
+    async function salvarOportunidade() {
+      const errEl = document.getElementById('erro-form');
+      errEl.classList.add('hidden');
+
+      const id = document.getElementById('form-id').value;
+      const licenciada_id = document.getElementById('form-licenciada').value;
+      const nome = document.getElementById('form-nome').value.trim();
+      const cliente = document.getElementById('form-cliente').value.trim();
+
+      if (!nome || !cliente || (!modoEdicao && !licenciada_id)) {
+        errEl.textContent = 'Preencha nome, cliente e licenciada.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const payload = {
+        nome, cliente,
+        fase: document.getElementById('form-fase').value,
+        status: document.getElementById('form-status').value,
+        valor_estimado: document.getElementById('form-valor').value ? Number(document.getElementById('form-valor').value) : null,
+        data_fechamento_prevista: document.getElementById('form-fechamento').value
+          ? document.getElementById('form-fechamento').value + 'T00:00:00' : null,
+        vendedor_responsavel: document.getElementById('form-vendedor').value || null,
+        origem: document.getElementById('form-origem').value || null,
+        motivo_perda: document.getElementById('form-motivo').value || null,
+      };
+
+      if (!modoEdicao) {
+        payload.licenciada_id = Number(licenciada_id);
+        payload.validada = false;
+      }
+
+      try {
+        if (modoEdicao) {
+          await api.put(`/api/v1/oportunidades/${id}`, payload);
+        } else {
+          await api.post('/api/v1/oportunidades/', payload);
+        }
+        fecharModal('modal-form');
+        await aplicarFiltros();
+        await carregarAlerta();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function abrirImportar() {
+      document.getElementById('resultado-import').classList.add('hidden');
+      document.getElementById('arquivo-import').value = '';
+      document.getElementById('modal-importar').classList.remove('hidden');
+    }
+
+    async function executarImporte() {
+      const fileInput = document.getElementById('arquivo-import');
+      if (!fileInput.files.length) return;
+
+      const form = new FormData();
+      form.append('arquivo', fileInput.files[0]);
+
+      const resultEl = document.getElementById('resultado-import');
+      resultEl.classList.remove('hidden');
+      resultEl.innerHTML = '<p class="text-sm text-gray-500">Importando…</p>';
+
+      try {
+        const token = localStorage.getItem('token');
+        const resp = await fetch('/api/v1/oportunidades/importar', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+          body: form,
+        });
+        const resultado = await resp.json();
+        if (!resp.ok) throw new Error(resultado.detail || 'Erro na importação');
+
+        const errosHtml = resultado.erros.length
+          ? `<ul class="mt-2 text-xs text-red-600 list-disc list-inside">${resultado.erros.map(e => `<li>Linha ${e.linha}: ${e.erro}</li>`).join('')}</ul>`
+          : '';
+
+        resultEl.innerHTML = `
+          <div class="bg-green-50 text-green-700 text-sm rounded-lg p-3">
+            <strong>${resultado.importados}</strong> de <strong>${resultado.total_linhas}</strong> registros importados.
+            ${errosHtml}
+          </div>`;
+
+        await aplicarFiltros();
+      } catch (err) {
+        resultEl.innerHTML = `<div class="bg-red-50 text-red-600 text-sm rounded-lg p-3">Erro: ${err.message}</div>`;
+      }
+    }
+
+    function fecharModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function sair() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/';
+    }
+
+    init();
+  </script>
+</body>
+</html>
